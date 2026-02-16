@@ -1,0 +1,134 @@
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 64px 24px;
+    background: white;
+    border-radius: 12px;
+    border: 1px dashed #E5E7EB;
+    min-height: 400px;
+
+    &__icon-wrapper {
+        width: 80px;
+        height: 80px;
+        background: #F3F4F6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+
+        &.primary {
+            background: #EEF2FF;
+        }
+    }
+
+    h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 8px;
+    }
+
+    p {
+        color: #6B7280;
+        font-size: 1rem;
+        max-width: 400px;
+        margin-bottom: 24px;
+        line-height: 1.5;
+    }
+
+    .create-btn {
+        background: #6366F1;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+            background: #4F46E5;
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
+        }
+    }
+}
+
+// Skeleton Loading Styles
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.loading-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    padding-bottom: 32px;
+}
+
+.skeleton-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    height: 320px;
+    overflow: hidden;
+
+    &__shimmer {
+        background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite linear;
+    }
+
+    &__thumbnail {
+        height: 160px;
+        width: 100%;
+        @extend .skeleton-card__shimmer;
+    }
+
+    &__content {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &__line {
+        height: 16px;
+        border-radius: 4px;
+        @extend .skeleton-card__shimmer;
+
+        &.short {
+            width: 60%;
+        }
+
+        &.medium {
+            width: 80%;
+        }
+
+        &.long {
+            width: 100%;
+        }
+    }
+
+    &__tags {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+
+        .tag {
+            width: 60px;
+            height: 24px;
+            border-radius: 4px;
+            @extend .skeleton-card__shimmer;
+        }
+    }
+}

@@ -1,0 +1,243 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- HELPER FUNCTIONS ---
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    
+    // ✅ Check workspace membership (Direct or Owner)
+    function isWorkspaceMember(workspaceId) {
+      return request.auth != null && (
+        isWorkspaceOwner(workspaceId) || 
+        exists(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid))
+      );
+    }
+    
+    // ✅ Check workspace ownership (Modified for single-user mode)
+    function isWorkspaceOwner(workspaceId) {
+      return request.auth != null && (
+        workspaceId == request.auth.uid || // Implicit workspace (personal)
+        (exists(/databases/$(database)/documents/workspaces/$(workspaceId)) && 
+         get(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid)
+      );
+    }
+
+    function isWorkspaceAdmin(workspaceId) {
+      return isWorkspaceOwner(workspaceId); // Extended if you have roles
+    }
+
+    // --- AI LEARNING SYSTEM ---
+    
+    // User memories - only owner can read/write
+    match /ai_memories_user/{memoryId} {
+      allow read, delete: if isOwner(resource.data.userId);
+      allow create: if isOwner(request.resource.data.userId);
+    }
+    
+    // Workspace memories - workspace members can read/create, admins/contributors can delete
+    match /ai_memories_workspace/{patternId} {
+      allow read: if isWorkspaceMember(resource.data.workspaceId);
+      allow create: if isWorkspaceMember(request.resource.data.workspaceId);
+      allow delete: if request.auth != null 
+        && (resource.data.contributorId == request.auth.uid 
+            || isWorkspaceAdmin(resource.data.workspaceId));
+    }
+    
+    // Global patterns - read only for authenticated users (no write from client)
+    match /ai_patterns_global/{patternId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only via Cloud Functions
+    }
+    
+    // Experiments - only owner
+    match /ai_experiments/{experimentId} {
+      allow read, write: if isOwner(resource.data.userId) || isOwner(request.resource.data.userId);
+    }
+
+    // --- USERS COLLECTION ---
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+    
+    // ✅ PIEVIENOTS: User subcollections (recursive)
+    match /users/{userId}/{subcollection}/{docId} {
+      allow read, write: if isOwner(userId);
+    }
+    match /users/{userId}/{subcollection}/{docId}/{subsubcollection}/{subDocId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // --- WORKSPACES COLLECTION ---
+    match /workspaces/{workspaceId} {
+      // Read: Members can read workspace data
+      allow read: if isWorkspaceMember(workspaceId);
+      
+      // Update: Only owner can update (backend handles credit consumption via Admin SDK)
+      allow update: if isWorkspaceOwner(workspaceId);
+      
+      // Create: Authenticated users can create (they become owner)
+      allow create: if request.auth != null && 
+                      request.resource.data.ownerId == request.auth.uid;
+      
+      // Delete: Only owner can delete
+      allow delete: if isWorkspaceOwner(workspaceId);
+      
+      // Members subcollection
+      match /members/{memberId} {
+        // Read: Any workspace member can see members list
+        allow read: if isWorkspaceMember(workspaceId);
+        
+        // Write: Only owner can manage members
+        allow write: if isWorkspaceOwner(workspaceId);
+      }
+
+      // Campaigns subcollection
+      match /campaigns/{campaignId} {
+        // Allow read/write for Workspace Owner (Direct ID match)
+        allow read, write: if request.auth != null && request.auth.uid == workspaceId;
+        
+        // Fallback for Workspace Members (if using Organization features)
+        allow read: if isWorkspaceMember(workspaceId);
+        allow create, update: if isWorkspaceMember(workspaceId);
+      }
+
+      // A/B Tests subcollection - scoped to workspaceId
+      match /ab-tests/{testId} {
+        allow read, write: if isWorkspaceMember(workspaceId);
+      }
+
+      // Creatives subcollection - scoped to workspaceId
+      match /creatives/{creativeId} {
+        allow read, write: if isWorkspaceMember(workspaceId);
+      }
+    }
+    
+    // --- CUSTOMERS COLLECTION (Stripe) ---
+    match /customers/{uid} {
+      // User creates/updates their own customer doc (e.g. sync email/name)
+      allow read, write: if isOwner(uid);
+      
+      // Checkout Sessions: Client creates to initiate, reads to get redirect URL
+      match /checkout_sessions/{id} {
+        allow read, write: if isOwner(uid);
+      }
+      
+      // Portal Sessions: Client creates to initiate, reads to get URL
+      match /portal_sessions/{id} {
+        allow read, write: if isOwner(uid);
+      }
+      
+      // Subscriptions: Managed by Extension (Server-side), Client Read-Only
+      match /subscriptions/{id} {
+        allow read: if isOwner(uid);
+      }
+      
+      // Payments: Managed by Extension (Server-side), Client Read-Only
+      match /payments/{id} {
+        allow read: if isOwner(uid);
+      }
+    }
+    
+    // --- REPORTS COLLECTION ---
+    match /reports/{reportId} {
+      // Allow read if user owns the report (checking userId or legacy uid) or is member
+      allow read: if request.auth != null && (
+        resource.data.userId == request.auth.uid || 
+        resource.data.uid == request.auth.uid ||
+        (resource.data.workspaceId != null && isWorkspaceMember(resource.data.workspaceId))
+      );
+      
+      // Allow create if user sets themselves as owner
+      allow create: if request.auth != null && (
+        request.resource.data.userId == request.auth.uid ||
+        request.resource.data.uid == request.auth.uid
+      );
+      
+      // Allow update/delete if owner OR workspace owner/admin
+      allow update, delete: if request.auth != null && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.uid == request.auth.uid ||
+        (resource.data.workspaceId != null && isWorkspaceOwner(resource.data.workspaceId))
+      );
+    }
+
+    // ✅ PIEVIENOTS: ANALYSES COLLECTION (from backend rules)
+    match /analyses/{analysisId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read, update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // ✅ PIEVIENOTS: LIBRARY COLLECTION (from backend rules)
+    match /library/{itemId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read, update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+    
+    // ✅ PIEVIENOTS: LIBRARIES COLLECTION STRUCTURE (for storageService)
+    match /libraries/{userId}/items/{itemId} {
+        allow read, write: if isOwner(userId);
+    }
+
+    // --- STRIPE EVENTS (Backend-only, deny client access) ---
+    match /stripe_events/{eventId} {
+      allow read, write: if false;  // Only backend Admin SDK can access
+    }
+    
+    // --- STRIPE CUSTOMERS MAPPING (Backend-only) ---
+    match /stripe_customers/{customerId} {
+      allow read, write: if false;  // Only backend Admin SDK can access
+    }
+    
+    // --- STRIPE PRODUCTS (Public) ---
+    match /products/{id} {
+      allow read: if true;
+      match /prices/{priceId} {
+        allow read: if true;
+      }
+      match /tax_rates/{taxId} {
+        allow read: if true;
+      }
+    }
+    // --- BETA APPLICATIONS (Admin Only) ---
+    match /betaApplications/{appId} {
+      allow read: if request.auth != null && 
+         (request.auth.token.email == "paulsrubenis@gmail.com" || 
+          request.auth.token.email == "demo@adpilot.ai" || 
+          request.auth.token.email == "deniss.osins@gmail.com" || 
+          request.auth.token.email == "test@test.lv");
+      allow write: if false; // Only via Cloud Functions
+    }
+
+    // --- ANALYSIS RESULTS (Performance Intelligence) ---
+    match /analysis_results/{resultId} {
+      // Allow users to read their own analyses
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      // Allow create if userId matches (though usually backend does this)
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      // Allow update/delete if userId matches
+      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // --- BANNER COLLECTIONS ---
+    match /banner_collections/{collectionId} {
+      allow read, update, delete: if isOwner(resource.data.userId);
+      allow create: if isOwner(request.resource.data.userId);
+    }
+
+    // --- META GLOBAL STATS (Admin Only) ---
+    match /metaStatsGlobal/{date} {
+      // Allow read for admins (defined by email)
+      allow read: if request.auth != null && (
+        request.auth.token.email == "paulsrubenis@gmail.com" || 
+        request.auth.token.email == "demo@adpilot.ai" || 
+        request.auth.token.email == "deniss.osins@gmail.com" || 
+        request.auth.token.email == "test@test.lv" ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.tier == "ADVANCED"
+      );
+      allow write: if false; // Only via backend
+    }
+  }
+}

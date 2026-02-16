@@ -1,0 +1,606 @@
+// Variables
+$primary: #6366f1;
+$border: #e2e8f0;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$danger: #ef4444;
+$success: #10b981;
+
+.campaign-detail-page {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .campaign-content {
+        display: grid;
+        gap: 32px;
+    }
+
+    .loading-skeleton,
+    .error-state {
+        text-align: center;
+        padding: 60px;
+        color: $text-secondary;
+    }
+
+    .brief-section,
+    .reference-section,
+    .deliverable-section {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid $border;
+        padding: 24px;
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+
+            h2 {
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: $text-primary;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+        }
+    }
+}
+
+// Reusable Uploader Styles
+.uploader {
+    border: 2px dashed $border;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #f8fafc;
+
+    &:hover,
+    &.drag-over {
+        border-color: $primary;
+        background: #eef2ff;
+    }
+
+    .icon {
+        font-size: 32px;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .main-text {
+        font-weight: 500;
+        color: $text-primary;
+        margin-bottom: 4px;
+    }
+
+    .helper-text {
+        color: $text-secondary;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+    .constraints {
+        color: $text-secondary;
+        font-size: 0.75rem;
+        margin-top: 12px;
+    }
+
+    .choose-file-btn {
+        margin-top: 16px;
+        background: white;
+        border: 1px solid $border;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+
+        &:hover {
+            background: #f1f5f9;
+        }
+    }
+}
+
+// Uploader Progress
+.upload-progress {
+    border: 1px solid $border;
+    border-radius: 8px;
+    padding: 16px;
+    background: white;
+    margin-bottom: 12px;
+
+    .uploading-text {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .progress-bar-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: $border;
+            border-radius: 3px;
+            overflow: hidden;
+
+            .progress-fill {
+                height: 100%;
+                background: $primary;
+                transition: width 0.2s ease;
+            }
+        }
+
+        .progress-percentage {
+            font-size: 0.8rem;
+            color: $text-secondary;
+            width: 35px;
+            text-align: right;
+        }
+    }
+
+    .cancel-btn {
+        margin-top: 8px;
+        font-size: 0.8rem;
+        color: $danger;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// Success State
+.upload-status--success {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    color: #064e3b;
+    margin-bottom: 16px;
+
+    .filename {
+        font-weight: 600;
+    }
+}
+
+// File List
+.file-list,
+.image-gallery {
+    margin-top: 24px;
+
+    h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: $text-secondary;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: white;
+    transition: transform 0.1s;
+
+    &:hover {
+        border-color: darken($border, 10%);
+    }
+
+    .file-icon {
+        font-size: 24px;
+        margin-right: 16px;
+    }
+
+    .file-info {
+        flex: 1;
+
+        .file-name {
+            font-weight: 500;
+            color: $text-primary;
+            margin-bottom: 2px;
+        }
+
+        .file-meta {
+            font-size: 0.8rem;
+            color: $text-secondary;
+        }
+    }
+
+    .file-actions {
+        display: flex;
+        gap: 8px;
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: none;
+            cursor: pointer;
+            color: $text-secondary;
+            transition: all 0.2s;
+
+            &:hover {
+                background: #f1f5f9;
+                color: $text-primary;
+            }
+
+            &.delete-btn:hover {
+                background: #fef2f2;
+                color: $danger;
+            }
+        }
+    }
+}
+
+// Image Gallery
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.image-card {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid $border;
+    cursor: pointer;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        opacity: 0;
+        transition: opacity 0.2s;
+
+        &:hover {
+            opacity: 1;
+        }
+
+        button {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s;
+
+            &:hover {
+                transform: scale(1.1);
+            }
+
+            &.delete-btn {
+                background: #fee2e2;
+                color: $danger;
+            }
+        }
+    }
+
+    // Show overlay immediately on hover of card
+    &:hover .overlay {
+        opacity: 1;
+    }
+
+    .selection-checkbox {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 5;
+        opacity: 0;
+        transition: opacity 0.2s;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 4px;
+        padding: 4px;
+        display: flex;
+
+        &.visible {
+            opacity: 1;
+        }
+
+        input {
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    &.selected {
+        border-color: $primary;
+        box-shadow: 0 0 0 2px rgba($primary, 0.2);
+    }
+}
+
+// Lightbox
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+        max-width: 90vw;
+        max-height: 85vh;
+        border-radius: 4px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 32px;
+        cursor: pointer;
+        opacity: 0.8;
+        z-index: 1001;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        padding: 12px;
+        cursor: pointer;
+        font-size: 24px;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        &.prev-btn {
+            left: 24px;
+        }
+
+        &.next-btn {
+            right: 24px;
+        }
+    }
+
+    .image-info {
+        position: absolute;
+        bottom: 24px;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+    }
+
+    .counter {
+        position: absolute;
+        top: 24px;
+        left: 24px;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1rem;
+    }
+}
+
+// Modal
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.modal-content {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+    h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    p {
+        color: $text-secondary;
+        margin-bottom: 8px;
+
+        strong {
+            color: $text-primary;
+        }
+
+        &.warning {
+            color: $danger;
+            font-size: 0.85rem;
+            margin-top: 12px;
+        }
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 24px;
+
+        button {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .btn-secondary {
+            background: white;
+            border-color: $border;
+            color: $text-secondary;
+
+            &:hover {
+                background: #f8fafc;
+            }
+        }
+
+        .btn-danger {
+            background: $danger;
+            color: white;
+
+            &:hover {
+                background: darken($danger, 5%);
+            }
+        }
+    }
+}
+
+// Header styles (simplified for this file)
+.campaign-header {
+    background: white;
+    border: 1px solid $border;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+
+    .back-button {
+        color: $text-secondary;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+
+        &:hover {
+            color: $primary;
+        }
+    }
+
+    .campaign-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: $text-primary;
+            margin: 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+
+            button {
+                padding: 6px 12px;
+                border: 1px solid $border;
+                background: white;
+                border-radius: 6px;
+                cursor: pointer;
+                color: $text-secondary;
+
+                &:hover {
+                    background: #f8fafc;
+                }
+            }
+        }
+    }
+
+    .campaign-meta {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 12px;
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: $border;
+            color: $text-secondary;
+
+            &--draft {
+                background: #e2e8f0;
+                color: #475569;
+            }
+
+            &--active {
+                background: #dcfce7;
+                color: #166534;
+            }
+        }
+
+        .updated {
+            font-size: 0.85rem;
+            color: $text-secondary;
+        }
+    }
+
+    .campaign-tags {
+        display: flex;
+        gap: 8px;
+
+        .tag {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "projects": {
+    "default": "gen-lang-client-0164773555"
+  },
+  "targets": {
+    "gen-lang-client-0164773555": {
+      "hosting": {
+        "prod": [
+          "gen-lang-client-0164773555"
+        ],
+        "dev": [
+          "adpilot-development"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function for organization-style permissions (checking Firestore)
+    function isWorkspaceMember(workspaceId) {
+      return request.auth != null && (
+        firestore.exists(/databases/(default)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)) ||
+        (firestore.exists(/databases/(default)/documents/workspaces/$(workspaceId)) &&
+         firestore.get(/databases/(default)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid)
+      );
+    }
+    
+    // 1. DEFAULT DENY
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // 2. PERSONAL WORKSPACES - PRIORITIZE DIRECT MATCH
+    match /workspaces/{workspaceId}/{allPaths=**} {
+        // Use short-circuit logic: If ID matches, DO NOT call isWorkspaceMember (avoids Firestore costs/errors)
+        allow read, write: if (request.auth != null && request.auth.uid == workspaceId) || isWorkspaceMember(workspaceId);
+    }
+    
+    // 3. CAMPAIGN SPECIFIC - Removed to fallback to Workspace wildcard which handles membership correctly
+    // match /workspaces/{workspaceId}/campaigns/{campaignId}/{type}/{fileName} {
+    //      allow read, write: if request.auth != null && request.auth.uid == workspaceId;
+    // }
+
+    // 4. LEGACY PATHS
+    match /users/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /banners/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

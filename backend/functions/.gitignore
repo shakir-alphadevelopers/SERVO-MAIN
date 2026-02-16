@@ -1,0 +1,15 @@
+node_modules/
+*.local
+
+# Logs
+*.log
+firebase-debug.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+.Rhistory
+
+# IDE
+.vscode/
+.idea/

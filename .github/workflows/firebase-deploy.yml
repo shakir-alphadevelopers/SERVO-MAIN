@@ -1,0 +1,67 @@
+name: Firebase Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Install Functions dependencies
+        run: |
+          cd backend/functions
+          npm ci --legacy-peer-deps
+
+      - name: Create Service Account Key
+        run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT_GEN_LANG_CLIENT_0164773555 }}' > service-account.json
+
+      - name: Deploy to Production (main branch)
+        if: github.ref == 'refs/heads/main'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_GEN_LANG_CLIENT_0164773555 }}'
+          projectId: gen-lang-client-0164773555
+          target: prod
+          channelId: live
+
+      - name: Deploy to Dev (develop branch)
+        if: github.ref == 'refs/heads/develop'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_GEN_LANG_CLIENT_0164773555 }}'
+          projectId: gen-lang-client-0164773555
+          target: dev
+          channelId: live
+
+      - name: Deploy Functions (main branch only)
+        if: github.ref == 'refs/heads/main'
+        run: npx firebase-tools deploy --only functions --project gen-lang-client-0164773555
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: service-account.json
+
+      - name: Deploy Functions (develop branch)
+        if: github.ref == 'refs/heads/develop'
+        run: npx firebase-tools deploy --only functions --project gen-lang-client-0164773555
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: service-account.json

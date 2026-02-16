@@ -1,0 +1,588 @@
+/* ==============================================
+   🎨 PREMIUM LIQUID GLASS - iOS Style 2026
+   ============================================== */
+
+/* ==============================================
+   DESIGN TOKENS
+   ============================================== */
+:root {
+  /* Glass Colors */
+  --glass-white: rgba(255, 255, 255, 0.7);
+  --glass-white-premium: rgba(255, 255, 255, 0.6);
+  --glass-dark: rgba(17, 24, 39, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-border-dark: rgba(255, 255, 255, 0.1);
+
+  /* Blur Values */
+  --blur-light: blur(20px);
+  --blur-medium: blur(40px);
+  --blur-heavy: blur(60px);
+
+  /* Saturation */
+  --saturate-normal: saturate(180%);
+  --saturate-premium: saturate(200%);
+
+  /* Shadows */
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 20px 64px rgba(0, 0, 0, 0.2);
+
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Border Radius */
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+}
+
+/* ==============================================
+   BASE LIQUID GLASS STYLES
+   ============================================== */
+
+/* Standard Liquid Glass */
+.liquid-glass {
+  background: var(--glass-white);
+  backdrop-filter: var(--blur-light) var(--saturate-normal);
+  -webkit-backdrop-filter: var(--blur-light) var(--saturate-normal);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+}
+
+.liquid-glass:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Premium Liquid Glass (iOS-style) */
+.liquid-glass-premium {
+  background: var(--glass-white-premium);
+  backdrop-filter: var(--blur-medium) var(--saturate-premium);
+  -webkit-backdrop-filter: var(--blur-medium) var(--saturate-premium);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Indigo Glass (Premium Action) */
+.liquid-glass-indigo {
+  background: linear-gradient(135deg,
+      rgba(79, 70, 229, 0.85) 0%,
+      rgba(67, 56, 202, 0.9) 100%);
+  backdrop-filter: var(--blur-light);
+  -webkit-backdrop-filter: var(--blur-light);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(79, 70, 229, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-indigo:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 48px rgba(79, 70, 229, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Glass Pill (Tags) */
+.liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  padding: 4px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.liquid-glass-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.8),
+      transparent);
+  opacity: 0.6;
+}
+
+.liquid-glass-premium:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 16px 56px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Dark Mode Variant */
+.liquid-glass-dark {
+  background: var(--glass-dark);
+  backdrop-filter: var(--blur-medium) saturate(180%);
+  -webkit-backdrop-filter: var(--blur-medium) saturate(180%);
+  border: 1px solid var(--glass-border-dark);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+}
+
+.liquid-glass-dark:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 48px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Frosted Overlay */
+.frosted-overlay {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: var(--blur-medium) var(--saturate-premium);
+  -webkit-backdrop-filter: var(--blur-medium) var(--saturate-premium);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+}
+
+/* ==============================================
+   BUTTON STYLES
+   ============================================== */
+
+/* Liquid Glass Button */
+.liquid-glass-button {
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.7) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  font-weight: 700;
+  color: #1e293b;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shine effect on hover */
+.liquid-glass-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.5),
+      transparent);
+  transition: left 0.5s;
+}
+
+.liquid-glass-button:hover::before {
+  left: 100%;
+}
+
+.liquid-glass-button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.liquid-glass-button:active {
+  transform: translateY(0);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Magnetic Button (Premium) */
+.magnetic-button {
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.9) 0%,
+      rgba(139, 92, 246, 0.9) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 4px 16px rgba(99, 102, 241, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: var(--transition-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.magnetic-button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow:
+    0 12px 32px rgba(99, 102, 241, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.magnetic-button:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* ==============================================
+   GRADIENT VARIANTS
+   ============================================== */
+
+/* Gradient Glass */
+.gradient-glass {
+  background: linear-gradient(135deg,
+      rgba(102, 126, 234, 0.8) 0%,
+      rgba(118, 75, 162, 0.8) 100%);
+  backdrop-filter: var(--blur-light);
+  -webkit-backdrop-filter: var(--blur-light);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(102, 126, 234, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+}
+
+.gradient-glass:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 48px rgba(102, 126, 234, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Success Glass */
+.success-glass {
+  background: linear-gradient(135deg,
+      rgba(16, 185, 129, 0.8) 0%,
+      rgba(5, 150, 105, 0.8) 100%);
+  backdrop-filter: var(--blur-light);
+  -webkit-backdrop-filter: var(--blur-light);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(16, 185, 129, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+}
+
+/* Warning Glass */
+.warning-glass {
+  background: linear-gradient(135deg,
+      rgba(245, 158, 11, 0.8) 0%,
+      rgba(217, 119, 6, 0.8) 100%);
+  backdrop-filter: var(--blur-light);
+  -webkit-backdrop-filter: var(--blur-light);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(245, 158, 11, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+}
+
+/* ==============================================
+   3D DEPTH EFFECTS
+   ============================================== */
+
+.depth-layer-1 {
+  transform: translateZ(10px);
+  box-shadow: var(--shadow-sm);
+}
+
+.depth-layer-2 {
+  transform: translateZ(20px);
+  box-shadow: var(--shadow-md);
+}
+
+.depth-layer-3 {
+  transform: translateZ(30px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==============================================
+   ANIMATIONS
+   ============================================== */
+
+/* Fluid Morph */
+@keyframes fluid-morph {
+
+  0%,
+  100% {
+    border-radius: 24px 28px 24px 28px;
+  }
+
+  25% {
+    border-radius: 28px 24px 28px 24px;
+  }
+
+  50% {
+    border-radius: 24px 28px 24px 28px;
+  }
+
+  75% {
+    border-radius: 28px 24px 28px 24px;
+  }
+}
+
+.fluid-morph {
+  animation: fluid-morph 8s ease-in-out infinite;
+}
+
+/* Mesh Gradient Background */
+@keyframes mesh-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.mesh-gradient-animated {
+  background: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.3) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.3) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.3) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(245, 158, 11, 0.3) 0px, transparent 50%);
+  background-size: 150% 150%;
+  animation: mesh-drift 15s ease infinite;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Glow Effect */
+.glow {
+  box-shadow:
+    0 0 20px rgba(102, 126, 234, 0.3),
+    0 0 40px rgba(102, 126, 234, 0.2),
+    0 0 60px rgba(102, 126, 234, 0.1);
+  transition: var(--transition-smooth);
+}
+
+.glow:hover {
+  box-shadow:
+    0 0 30px rgba(102, 126, 234, 0.4),
+    0 0 60px rgba(102, 126, 234, 0.3),
+    0 0 90px rgba(102, 126, 234, 0.2);
+}
+
+/* Pulse Animation */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px rgba(102, 126, 234, 0.3),
+      0 0 40px rgba(102, 126, 234, 0.2);
+  }
+
+  50% {
+    box-shadow:
+      0 0 30px rgba(102, 126, 234, 0.5),
+      0 0 60px rgba(102, 126, 234, 0.3);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Fade In Stagger */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+
+.stagger-6 {
+  animation-delay: 0.6s;
+}
+
+/* ==============================================
+   HOVER EFFECTS
+   ============================================== */
+
+/* Hover Shine */
+.hover-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 70%);
+  transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  transition: transform 0.6s;
+  pointer-events: none;
+}
+
+.hover-shine:hover::after {
+  transform: translateX(100%) translateY(100%) rotate(45deg);
+}
+
+/* Hover Lift */
+.hover-lift {
+  transition: var(--transition-smooth);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* ==============================================
+   UTILITY CLASSES
+   ============================================== */
+
+/* Preserve 3D for depth effects */
+.preserve-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* Smooth transitions */
+.smooth-all {
+  transition: var(--transition-smooth);
+}
+
+.smooth-spring {
+  transition: var(--transition-spring);
+}
+
+/* Backdrop blur support check */
+@supports not (backdrop-filter: blur(20px)) {
+
+  .liquid-glass,
+  .liquid-glass-premium,
+  .liquid-glass-dark,
+  .frosted-overlay {
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .liquid-glass-dark {
+    background: rgba(30, 41, 59, 0.95);
+  }
+}
+
+/* ==============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================== */
+
+@media (max-width: 768px) {
+
+  .liquid-glass-premium,
+  .liquid-glass {
+    backdrop-filter: var(--blur-light) var(--saturate-normal);
+    -webkit-backdrop-filter: var(--blur-light) var(--saturate-normal);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* ==============================================
+   ACCESSIBILITY
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

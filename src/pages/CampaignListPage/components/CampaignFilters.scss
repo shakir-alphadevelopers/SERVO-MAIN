@@ -1,0 +1,118 @@
+.campaign-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+
+    @media (min-width: 768px) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__search {
+        position: relative;
+        flex: 1;
+        max-width: 100%;
+
+        @media (min-width: 768px) {
+            max-width: 400px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 12px 10px 40px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+
+            &:focus {
+                outline: none;
+                border-color: #6366F1;
+                box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            }
+        }
+    }
+
+    &__group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .filter-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        .filter-icon {
+            position: absolute;
+            left: 10px;
+            color: #6B7280;
+            pointer-events: none;
+        }
+
+        .filter-select {
+            appearance: none;
+            padding: 10px 32px 10px 36px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            background: white url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") no-repeat right 8px center/20px 20px;
+            font-size: 0.875rem;
+            color: #374151;
+            cursor: pointer;
+            min-width: 160px;
+
+            &:focus {
+                outline: none;
+                border-color: #6366F1;
+            }
+        }
+    }
+
+    .view-toggle {
+        display: flex;
+        background: #F3F4F6;
+        padding: 4px;
+        border-radius: 8px;
+        border: 1px solid #E5E7EB;
+
+        .toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            color: #6B7280;
+            cursor: pointer;
+            transition: all 0.2s;
+
+            &:hover {
+                color: #374151;
+                background: rgba(255, 255, 255, 0.5);
+            }
+
+            &.active {
+                background: white;
+                color: #6366F1;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            }
+        }
+    }
+}
